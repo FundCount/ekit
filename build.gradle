@@ -1,0 +1,31 @@
+apply plugin: 'java'
+apply plugin: 'maven'
+
+group = 'com.hexidec'
+version = '1.7.0123'
+
+repositories {
+    maven {
+        url "http://repo.fundcount.com/content/groups/fcoffice-libs"
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src'
+        }
+    }
+}
+
+jar.baseName = 'ekit'
+
+uploadArchives {
+    repositories {
+        mavenDeployer {
+            repository(url: "http://repo.fundcount.com/content/repositories/thirdparty") {
+                authentication(userName: fcDeploymentUser, password: fcDeploymentPassword)
+            }
+        }
+    }
+}

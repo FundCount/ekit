@@ -1079,8 +1079,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 			jcmbStyleSelector.setAction(new StylesAction(jcmbStyleSelector));
 			htTools.put(KEY_TOOL_STYLES, jcmbStyleSelector);
 		String[] fonts = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
-			Vector<String> vcFontnames = new Vector<String>(fonts.length + 1);
-			vcFontnames.add(Translatrix.getTranslationString("SelectorToolFontsDefaultFont"));
+			Vector<String> vcFontnames = new Vector<String>(fonts.length);
 			for(String fontname : fonts)
 			{
 				vcFontnames.add(fontname);
@@ -1088,6 +1087,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 			Collections.sort(vcFontnames);
 			jcmbFontSelector = new JComboBoxNoFocus(vcFontnames);
 			jcmbFontSelector.setAction(new SetFontFamilyAction(this, "[EKITFONTSELECTOR]"));
+            jcmbFontSelector.setSelectedItem(getFont().getName());
 			htTools.put(KEY_TOOL_FONTS, jcmbFontSelector);
 		jbtnInsertTable = new JButtonNoFocus();
 			jbtnInsertTable.setActionCommand(CMD_TABLE_INSERT);
@@ -3424,17 +3424,10 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 
 	/** Convenience method for communicating the current font selection to the CustomAction class
 	  */
-	public String getFontNameFromSelector()
-	{
-		if(jcmbFontSelector == null || jcmbFontSelector.getSelectedItem().equals(Translatrix.getTranslationString("SelectorToolFontsDefaultFont")))
-		{
-			return (String)null;
-		}
-		else
-		{
-			return jcmbFontSelector.getSelectedItem().toString();
-		}
-	}
+    public String getFontNameFromSelector()
+    {
+        return jcmbFontSelector.getSelectedItem().toString();
+    }
 
 	/** Convenience method for obtaining the document text
 	  */
@@ -3653,9 +3646,9 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 			// see if current font face is set
 			if(jcmbFontSelector != null && jcmbFontSelector.isVisible())
 			{
-				AttributeSet mainAttrs = jtpMain.getCharacterAttributes();
+				AttributeSet mainAttrs = htmlDoc.getCharacterElement(caretPos > 0 ? --caretPos : caretPos).getAttributes();
 				Enumeration e = mainAttrs.getAttributeNames();
-				Object activeFontName = (Object)(Translatrix.getTranslationString("SelectorToolFontsDefaultFont"));
+				Object activeFontName = getFont().getName();
 				while(e.hasMoreElements())
 				{
 					Object nexte = e.nextElement();

@@ -407,10 +407,6 @@ class DoubleMeta implements Transformator{
           else
             current += 1;
           break;
-        case '�':
-          MetaphAdd(primary, 'S');
-          current += 1;
-          break;
         case 'C':
           if ((current > 1) && !isVowel(in, current - 2, length) && stringAt(in, (current
               - 1), 3, list1) && (in.charAt(current + 2) != 'I') && (in.charAt(
