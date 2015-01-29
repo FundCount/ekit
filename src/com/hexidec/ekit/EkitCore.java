@@ -60,22 +60,8 @@ import java.util.Hashtable;
 import java.util.Locale;
 import java.util.StringTokenizer;
 import java.util.Vector;
-import javax.swing.AbstractAction;
-import javax.swing.Action;
-import javax.swing.ImageIcon;
-import javax.swing.JCheckBoxMenuItem;
-import javax.swing.JComponent;
-import javax.swing.JFileChooser;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextPane;
-import javax.swing.JToolBar;
-import javax.swing.KeyStroke;
+
+import javax.swing.*;
 import javax.swing.event.CaretEvent;
 import javax.swing.event.CaretListener;
 import javax.swing.event.DocumentEvent;
@@ -423,7 +409,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 		frameHandler = new Frame();
 
 		// Determine if system clipboard is available (SecurityManager version)
-/*
+        /**
 		SecurityManager secManager = System.getSecurityManager();
 		if(secManager != null)
 		{
@@ -437,7 +423,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 				sysClipboard = null;
 			}
 		}
-*/
+        */
 
 		// Obtain system clipboard if available
 		try
@@ -1198,6 +1184,19 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 		/* Add the components to the app */
 		this.setLayout(new BorderLayout());
 		this.add(jspltDisplay, BorderLayout.CENTER);
+
+        /**
+         * fix for #12373 note 15 pt 5
+         */
+        SwingUtilities.invokeLater(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                StyledEditorKit.FontFamilyAction fontFamilyAction = new StyledEditorKit.FontFamilyAction("fontFamilyAction", getFontNameFromSelector());
+                fontFamilyAction.actionPerformed(new ActionEvent(jtpMain, -1, null));
+            }
+        });
 	}
 
 	/** Master Constructor from versions 1.3 and earlier
@@ -3453,9 +3452,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 	public void refreshOnUpdate()
 	{
 		int caretPos = jtpMain.getCaretPosition();
-		jtpMain.setText(jtpMain.getText());
 		jtpSource.setText(jtpMain.getText());
-		jtpMain.setText(jtpSource.getText());
 		try { jtpMain.setCaretPosition(caretPos); } catch(IllegalArgumentException iea) { /* caret position bad, probably follows a deletion */ }
 		this.repaint();
 	}
