@@ -2,7 +2,7 @@ apply plugin: 'java'
 apply plugin: 'maven'
 
 group = 'com.hexidec'
-version = '1.7.0129'
+version = '1.7.150716'
 
 repositories {
     maven {

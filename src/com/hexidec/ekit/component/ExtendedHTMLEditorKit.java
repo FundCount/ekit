@@ -18,19 +18,12 @@ You should have received a copy of the GNU Lesser General Public
 License along with this library; if not, write to the Free Software
 Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
-
 package com.hexidec.ekit.component;
 
-import javax.swing.text.Document;
-import javax.swing.text.Element;
-import javax.swing.text.StyleConstants;
-import javax.swing.text.View;
-import javax.swing.text.ViewFactory;
-import javax.swing.text.html.HTML;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
+import java.io.*;
 
-import com.hexidec.ekit.component.ExtendedHTMLDocument;
+import javax.swing.text.*;
+import javax.swing.text.html.*;
 
 /**
   * This class extends HTMLEditorKit so that it can provide other renderer classes
@@ -68,7 +61,48 @@ public class ExtendedHTMLEditorKit extends HTMLEditorKit
 		return doc;
 	}
 
+    @Override
+    public void write(Writer out, Document doc, int pos, int len) throws IOException, BadLocationException
+    {
+        if (doc instanceof HTMLDocument)
+        {
+            /**
+             * overriding Java's HTMLWriter erroneous behaviour
+             */
+            new ThisHTMLWriter(out, (HTMLDocument) doc, pos, len).write();
+        }
+        else
+        {
+            super.write(out, doc, pos, len);
+        }
+    }
+    
 /* Inner Classes --------------------------------------------- */
+
+    /**
+     * Class to replace Java's HTMLWriter. When inserting tables into a <pre></pre> tag, an indentation issue appears -
+     * opening tags don't affect an indentation not calling the incrIndent() method, while closing tags call the
+     * decrIndent() method, thus making current indentation go negative, which, in turn, leads to an unexpected error.
+     * We override those methods so that no indentation is affected in such a case.
+     * Added during #13216 implementation
+     */
+    private static class ThisHTMLWriter extends HTMLWriter
+    {
+        public ThisHTMLWriter(Writer w, HTMLDocument doc, int pos, int len)
+        {
+            super(w, doc, pos, len);
+        }
+
+        @Override
+        protected void incrIndent()
+        {
+        }
+
+        @Override
+        protected void decrIndent()
+        {
+        }
+    }
 
 	/** Class that replaces the default ViewFactory and supports
 	  * the proper rendering of both URL-based and local images.
