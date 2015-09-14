@@ -4,6 +4,9 @@ apply plugin: 'maven'
 group = 'com.hexidec'
 version = '1.7.150716'
 
+sourceCompatibility = 1.7
+targetCompatibility = 1.7
+
 repositories {
     maven {
         url "http://repo.fundcount.com/content/groups/fcoffice-libs"
