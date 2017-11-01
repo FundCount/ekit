@@ -2,7 +2,7 @@ apply plugin: 'java'
 apply plugin: 'maven'
 
 group = 'com.hexidec'
-version = '1.7.150716'
+version = '1.7.171101'
 
 sourceCompatibility = 1.7
 targetCompatibility = 1.7
