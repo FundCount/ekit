@@ -2043,7 +2043,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 		}
 		else
 		{
-			new SimpleInfoDialog(this.getFrame(), Translatrix.getTranslationString("Table"), true, Translatrix.getTranslationString("'Edit Table' action is permitted when cursor is in a table."));
+			new SimpleInfoDialog(this.getFrame(), Translatrix.getTranslationString("Table"), true, Translatrix.getTranslationString("CursorNotInTable"));
 		}
 	}
 
@@ -2101,7 +2101,7 @@ public class EkitCore extends JPanel implements ActionListener, KeyListener, Foc
 		}
 		else
 		{
-			new SimpleInfoDialog(this.getFrame(), Translatrix.getTranslationString("Cell"), true, Translatrix.getTranslationString("'Edit cell' action is only permitted when cursor is in a cell."));
+			new SimpleInfoDialog(this.getFrame(), Translatrix.getTranslationString("Cell"), true, Translatrix.getTranslationString("CursorNotInCell"));
 		}
 	}
 
